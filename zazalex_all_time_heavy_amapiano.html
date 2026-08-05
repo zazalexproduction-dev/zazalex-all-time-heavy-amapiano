@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ZaZaLex All Time Heavy Amapiano</title>
+<style>
+html, body {
+margin: 0;
+padding: 0;
+background: transparent;
+font-family: Arial, sans-serif;
+overflow-y: auto;
+overflow-x: hidden;
+}
+
+#player-box {
+width: 320px;
+background: #222;
+padding: 15px;
+border-radius: 10px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+box-sizing: border-box;
+}
+
+h2 {
+margin: 0 0 12px;
+font-size: 18px;
+color: #fff;
+text-align: center;
+}
+
+audio {
+width: 100%;
+margin-top: 8px;
+}
+
+#playlist {
+list-style: none;
+padding: 0;
+margin-top: 15px;
+text-align: left;
+max-height: 600px;
+overflow-y: auto;
+overflow-x: hidden;
+}
+
+#playlist li {
+padding: 8px 10px;
+margin: 6px 0;
+background: #333;
+border-radius: 6px;
+cursor: pointer;
+font-size: 13px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+color: #fff;
+}
+
+#playlist li:hover {
+background: #444;
+}
+
+#playlist li.active {
+background: #0a84ff;
+}
+
+#playlist::-webkit-scrollbar {
+width: 6px;
+}
+
+#playlist::-webkit-scrollbar-thumb {
+background: #555;
+border-radius: 3px;
+}
+
+#playlist::-webkit-scrollbar-track {
+background: #222;
+}
+</style>
+</head>
+<body>
+
+<div id="player-box">
+<h2>ZaZaLex All Time Heavy Amapiano</h2>
+
+<audio id="audio-player" controls controlsList="nodownload noplaybackrate"></audio>
+
+<ul id="playlist"></ul>
+</div>
+
+<script>
+const songs = [
+{ title: "01 - Amu Classic & Kappie - Qhude Dj Jaivane & Mashudu", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0001%20-%20Amu%20Classic%20%26%20Kappie%20-%20Qhude%20Dj%20Jaivane%20%26%20Mashudu.mp3" },
+{ title: "02 - Madumane & Focalistic - Sub-zero3", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0002%20-%20Madumane%20%26%20Focalistic%20-%20Sub-zero3.mp3" },
+{ title: "03 - Uncle Waffles and Tony Duardo - Tanzania Ft. Sino Msolo & Boibizza", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0003%20-%20Uncle%20Waffles%20and%20Tony%20Duardo%20-%20Tanzania%20Ft.%20Sino%20Msolo%20%26%20Boibizza.mp3" },
+{ title: "04 - Toss 9Umba Mdoovar Umlando", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0004%20-%20Toss%209Umba%20%20Mdoovar%20%20Umlando.mp3" },
+{ title: "05 - Yensa", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0005%20-%20Yensa.mp3" },
+{ title: "06 - Busta 929 - Mmapula Mzu M", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0006%20-%20Busta%20929%20-%20Mmapula%20Mzu%20M.mp3" },
+{ title: "07 - Chicco, Mellow & Sleazy - Nkao Tempela", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0007%20-%20Chicco%2C%20Mellow%20%26%20Sleazy%20-%20Nkao%20Tempela.mp3" },
+{ title: "08 - Costa Titch - Big Flexa ft. C'buda M, Alfa Kat, Banaba Des, Sdida & Man T", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0008%20-%20Costa%20Titch%20-%20Big%20Flexa%20ft.%20C%27buda%20M%2C%20Alfa%20Kat%2C%20Banaba%20Des%2C%20Sdida%20%26%20Man%20T.mp3" },
+{ title: "09 - De-Mthuda-Emakhaya ft-Malumnator", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0009%20-%20De-Mthuda-Emakhaya%20ft-Malumnator.mp3" },
+{ title: "10 - Mr JazziQ - Abuti Wadi Chipi ft. Murumba Pitch, Zuma, Mzukulu", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0010%20-%20Mr%20JazziQ%20-%20Abuti%20Wadi%20Chipi%20ft.%20Murumba%20Pitch%2C%20Zuma%2C%20Mzukulu.mp3" },
+{ title: "11 - Deep London & Boohle - Hamba Wena", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0011%20-%20Deep%20London%20%26%20Boohle%20-%20Hamba%20Wena.mp3" },
+{ title: "12 - Tyler ICU - Ama Million ft. Chley Nkosi, Freddy K & Toss", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0012%20-%20Tyler%20ICU%20-%20Ama%20Million%20ft.%20Chley%20Nkosi%2C%20Freddy%20K%20%26%20Toss.mp3" },
+{ title: "13 - Visca - Into encane ft. Mas Musiq, Aymos & Madumane", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0013%20-%20Visca%20-%20Into%20encane%20ft.%20Mas%20Musiq%2C%20Aymos%20%26%20Madumane.mp3" },
+{ title: "14 - Kabza De Small & DJ Maphorisa - Bayasaba ft. Daliwonga & Young Stunna KOA II", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0014%20-%20Kabza%20De%20Small%20%26%20DJ%20Maphorisa%20-%20Bayasaba%20ft.%20Daliwonga%20%26%20Young%20Stunna%20KOA%20II.mp3" },
+{ title: "15 - Amakhaya", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0015%20-%20Amakhaya.mp3" },
+{ title: "16 - Luu Nineleven - Ubsuku Bayizolo", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0016%20-%20Luu%20Nineleven%20-%20Ubsuku%20Bayizolo.mp3" },
+{ title: "17 - Banyana", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0017%20-%20Banyana.mp3" },
+{ title: "18 - Justin99 x Pcee x Eeque - Zotata", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0018%20-%20Justin99%20x%20Pcee%20x%20Eeque%20-%20Zotata.mp3" },
+{ title: "19 - Classic Deep & six40 - Khwela ft. Zuma, Mzu M, 2woshort & LuuDadeejay", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0019%20-%20Classic%20Deep%20%26%20six40%20-%20Khwela%20ft.%20Zuma%2C%20Mzu%20M%2C%202woshort%20%26%20LuuDadeejay.mp3" },
+{ title: "20 - Kamo Mphela - Dubai Feat. Daliwonga, Sizwe Alakine and Tyler ICU", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0020%20-%20Kamo%20Mphela%20-%20Dubai%20Feat.%20Daliwonga%2C%20Sizwe%20Alakine%20and%20Tyler%20ICU.mp3" },
+{ title: "21 - Bayekele", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0021%20-%20Bayekele.mp3" },
+{ title: "22 - Major League Djz x Boniface ft .ZHU - FADED", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0022%20-%20Major%20League%20Djz%20x%20Boniface%20ft%20.ZHU%20-%20FADED.mp3" },
+{ title: "23 - Dj Maphorisa x 2woshort - Ba Straata", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0023%20-%20Dj%20Maphorisa%20x%202woshort%20-%20Ba%20Straata.mp3" },
+{ title: "24 - Ch'cco, Focalistic and Mellow & Sleazy - Pele Pele", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0024%20-%20Ch%27cco%2C%20Focalistic%20and%20Mellow%20%26%20Sleazy%20-%20Pele%20Pele.mp3" },
+{ title: "25 - Myztro-Tobetsa Remake Focalistic, DaliWonga, ShaunMusiq & Ftears", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0025%20-%20Myztro-Tobetsa%20Remake%20Focalistic%2C%20DaliWonga%2C%20ShaunMusiq%20%26%20Ftears.mp3" },
+{ title: "26 - Mas Musiq - Baningi Ft.Daliwonga & Mhaw Keyz", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0026%20-%20Mas%20Musiq%20-%20Baningi%20Ft.Daliwonga%20%26%20Mhaw%20Keyz.mp3" },
+{ title: "27 - SjavasDaDeejay x Mellow & Sleazy - Bafana Ba Pitori-Chley,Titom, Xduppy,GoodguyStyles)", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0027%20-%20SjavasDaDeejay%20x%20Mellow%20%26%20Sleazy%20-%20Bafana%20Ba%20Pitori-Chley%2CTitom%2C%20Xduppy%2CGoodguyStyles%29.mp3" },
+{ title: "28 - Mdu Aka Trp & Mashudu - Ovii ft. Malemon", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0028%20-%20Mdu%20Aka%20Trp%20%26%20Mashudu%20-%20Ovii%20ft.%20Malemon.mp3" },
+{ title: "29 - Felo Le Tee Full Set ft Mellow Sleazy Chley", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0029%20-%20Felo%20Le%20Tee%20Full%20Set%20ft%20Mellow%20Sleazy%20Chley.mp3" },
+{ title: "30 - Yumbs, Justin99 and Uncle Vinny - Piki Piki Ft. Pcee", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0030%20-%20Yumbs%2C%20Justin99%20and%20Uncle%20Vinny%20-%20Piki%20Piki%20Ft.%20Pcee.mp3" },
+{ title: "31 - Young-Stunna-Zya-Nyuka-ft-Kabza-De-Small-ShaunMusiq-Ftears", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0031%20-%20Young-Stunna-Zya-Nyuka-ft-Kabza-De-Small-ShaunMusiq-Ftears.mp3" },
+{ title: "32 - Sir Trill - Bebengazi ft Soa Mattrix & Dj Givy Baby", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0032%20-%20Sir%20Trill%20-%20Bebengazi%20ft%20Soa%20Mattrix%20%26%20Dj%20Givy%20Baby.mp3" },
+{ title: "33 - Mankay & Choco Dynasty-Namhlanje ft. Pushkin RSA and Springle", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0033%20-%20Mankay%20%26%20Choco%20Dynasty-Namhlanje%20ft.%20Pushkin%20RSA%20and%20Springle.mp3" },
+{ title: "34 - Mas Musiq Daliwonga Re Lokeleng", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0034%20-%20Mas%20Musiq%20Daliwonga%20Re%20Lokeleng.mp3" },
+{ title: "35 - ZoTata ft. Mr JazziQ", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0035%20-%20ZoTata%20ft.%20Mr%20JazziQ.mp3" },
+{ title: "36 - Van gee vicky volovolo ft. mphoel", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0036%20-%20Van%20gee%20vicky%20volovolo%20ft.%20mphoel.mp3" },
+{ title: "37 - Felo Le Tee Vuma ft Mellow Sleazy", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0037%20-%20Felo%20Le%20Tee%20Vuma%20ft%20Mellow%20Sleazy.mp3" },
+{ title: "38 - Suka", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0038%20-%20Suka.mp3" },
+{ title: "39 - Sino msolo yiyo ft. toby franco", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0039%20-%20Sino%20msolo%20yiyo%20ft.%20toby%20franco.mp3" },
+{ title: "40 - De Mthuda – John Wick ft. Sir Trill & Da Muziqal Chef", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0040%20-%20De%20Mthuda%20%E2%80%93%20John%20Wick%20ft.%20Sir%20Trill%20%26%20Da%20Muziqal%20Chef.mp3" },
+{ title: "41 - DJ Karri x BL Zero x Lebzito - Azul ft. Mfana Kah Gogo", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0041%20-%20DJ%20Karri%20x%20BL%20Zero%20x%20Lebzito%20-%20Azul%20ft.%20Mfana%20Kah%20Gogo.mp3" },
+{ title: "42 - Luu Nineleven - Ub'suku Bayizolo ft. Philharmonic", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0042%20-%20Luu%20Nineleven%20-%20Ub%27suku%20Bayizolo%20ft.%20Philharmonic.mp3" },
+{ title: "43 - Sithi Shwi", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0043%20-%20Sithi%20Shwi.mp3" },
+{ title: "44 - Stixx & DBN Gogo - Buya-Nvcho, Nia Pearl, Madlamini & S.O.N", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0044%20-%20Stixx%20%26%20DBN%20Gogo%20-%20Buya-Nvcho%2C%20Nia%20Pearl%2C%20Madlamini%20%26%20S.O.N.mp3" },
+{ title: "45 - Sam Deep, Eemoh - iMpumelelo ft. Da Muziqal Chef", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0045%20-%20Sam%20Deep%2C%20Eemoh%20-%20iMpumelelo%20ft.%20Da%20Muziqal%20Chef.mp3" },
+{ title: "46 - Ntokzin - Sika Bopha featuring Boibizza", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0046%20-%20Ntokzin%20-%20Sika%20Bopha%20featuring%20Boibizza.mp3" },
+{ title: "47 - Nkukza Chefphola Top Dawg", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0047%20-%20Nkukza%20Chefphola%20Top%20Dawg.mp3" },
+{ title: "48 - Khekheleza Dlala Dlala", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0048%20-%20Khekheleza%20Dlala%20Dlala.mp3" },
+{ title: "49 - Gojasi", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0049%20-%20Gojasi.mp3" },
+{ title: "50 - Kweyama Brothers Polo B ft. Slowavex Pushkin Springle", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0050%20-%20Kweyama%20Brothers%20Polo%20B%20%20ft.%20Slowavex%20Pushkin%20Springle.mp3" },
+{ title: "51 - ZaZaLex -Ogodoba", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0051%20-%20ZaZaLex%20-Ogodoba.mp3" },
+{ title: "52 - DJ Arch Jnr - Wicked Games Amapiano Remake", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0052%20-%20DJ%20Arch%20Jnr%20-%20Wicked%20Games%20Amapiano%20Remake.mp3" },
+{ title: "53 - Major Lazer & Major League Djz - Oh Yeah Ty Dolla $ign", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0053%20-%20Major%20Lazer%20%26%20Major%20League%20Djz%20-%20Oh%20Yeah%20Ty%20Dolla%20%24ign.mp3" },
+{ title: "54 - SAD GIRLZ LUV MONEY (Vigro Deep Amapiano Remix)", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0054%20-%20SAD%20GIRLZ%20LUV%20MONEY%20%28Vigro%20Deep%20Amapiano%20Remix%29.mp3" },
+{ title: "55 - Chley Nkosi X Sbuda Malether X Thama tee - Ngena", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0055%20-%20Chley%20Nkosi%20X%20Sbuda%20Malether%20X%20Thama%20tee%20-%20Ngena.mp3" },
+{ title: "56 - MOREKI & Smanga - Ngimephi Nawe", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0056%20-%20MOREKI%20%26%20Smanga%20-%20Ngimephi%20Nawe.mp3" },
+{ title: "57 - Ivale Mfana-Royce77, Chley, 2.0 Worldwide, Blue Pappi, Lwamii", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0057%20-%20Ivale%20Mfana-Royce77%2C%20Chley%2C%202.0%20Worldwide%2C%20Blue%20Pappi%2C%20Lwamii.mp3" },
+{ title: "58 - Indab'Yami", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0058%20-%20Indab%27Yami.mp3" },
+{ title: "59 - Sir Trill - Epatini-Ft Soa Mattrix", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0059%20-%20Sir%20Trill%20-%20Epatini-Ft%20Soa%20Mattrix.mp3" },
+{ title: "60 - DJ Maphorisa & Tman Xpress - Imali Ikhona Feat. Mellow & Sleazy, Madumane, Uncool M", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0060%20-%20DJ%20Maphorisa%20%26%20Tman%20Xpress%20-%20Imali%20Ikhona%20Feat.%20Mellow%20%26%20Sleazy%2C%20Madumane%2C%20Uncool%20M.mp3" },
+{ title: "61 - Shaunmusiq & Ftears x Daliwonga - Howa You", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0061%20-%20Shaunmusiq%20%26%20Ftears%20x%20Daliwonga%20-%20Howa%20You.mp3" },
+{ title: "62 - Busta 929 - Uyavala feat. Pcee", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0062%20-%20Busta%20929%20-%20Uyavala%20feat.%20Pcee.mp3" },
+{ title: "63 - Tiya Mfana Mzokwana", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0063%20-%20Tiya%20Mfana%20Mzokwana.mp3" },
+{ title: "64 - Yini Ngathi Insane", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0064%20-%20Yini%20Ngathi%20Insane.mp3" },
+{ title: "65 - DJ Maphorisa Tman Xpress Weh Mama feat. Kabza De Small", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0065%20-%20DJ%20Maphorisa%20Tman%20Xpress%20Weh%20Mama%20feat.%20Kabza%20De%20Small.mp3" },
+{ title: "66 - Sam Deep Njelic Aymos Isgubhu", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0066%20-%20Sam%20Deep%20Njelic%20Aymos%20Isgubhu.mp3" },
+{ title: "67 - Blacko SA J Walk feat. Tman Xpress Mellow Sleazy", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0067%20-%20Blacko%20SA%20J%20Walk%20feat.%20Tman%20Xpress%20Mellow%20Sleazy.mp3" },
+{ title: "68 - Uncle Waffles Waffles Anthem ft. Shakes Les and Murumba Pitch", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0068%20-%20Uncle%20Waffles%20Waffles%20Anthem%20ft.%20Shakes%20Les%20and%20Murumba%20Pitch.mp3" },
+{ title: "69 - Sam Deep daliwonga bramfana", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0069%20-%20Sam%20Deep%20daliwonga%20bramfana.mp3" },
+{ title: "70 - DJ Maphorisa Tyler ICU Izolo Official Audio ft. Mpura Daliwonga Visca", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0070%20-%20DJ%20Maphorisa%20Tyler%20ICU%20Izolo%20Official%20Audio%20ft.%20Mpura%20Daliwonga%20Visca.mp3" },
+{ title: "71 - Mellow Sleazy Sjavasdadeejay TitoM Imnandi lento Official Audio ft. Tman Xpress", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0071%20-%20Mellow%20Sleazy%20Sjavasdadeejay%20TitoM%20Imnandi%20lento%20Official%20Audio%20ft.%20Tman%20Xpress.mp3" },
+{ title: "72 - Amalobolo", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0072%20-%20Amalobolo.mp3" },
+{ title: "73 - Mashudu and Kabza De Small Ucingo", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0073%20-%20Mashudu%20and%20Kabza%20De%20Small%20Ucingo.mp3" },
+{ title: "74 - Megadrumz Lady Du Tjina", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0074%20-%20Megadrumz%20Lady%20Du%20Tjina.mp3" },
+{ title: "75 - Mulest Vankay Xhibelani", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0075%20-%20Mulest%20Vankay%20Xhibelani.mp3" },
+{ title: "76 - Amanxeba", url: "https://archive.org/download/zazalex-all-time-heavy-amapiano1/0076%20-%20Amanxeba.mp3" }
+];
+
+const audio = document.getElementById('audio-player');
+const playlistEl = document.getElementById('playlist');
+let currentTrack = 0;
+
+function highlightTrack(index) {
+const items = playlistEl.querySelectorAll('li');
+items.forEach((li, i) => li.classList.toggle('active', i === index));
+}
+
+function loadTrack(index) {
+currentTrack = index;
+audio.src = songs[index].url;
+audio.play();
+highlightTrack(index);
+}
+
+songs.forEach((song, index) => {
+const li = document.createElement('li');
+li.textContent = song.title;
+li.addEventListener('click', () => loadTrack(index));
+playlistEl.appendChild(li);
+});
+
+audio.addEventListener('ended', () => {
+if (currentTrack < songs.length - 1) {
+loadTrack(currentTrack + 1);
+} else {
+loadTrack(0);
+}
+});
+
+loadTrack(0);
+</script>
+
+</body>
+</html>
